@@ -1,0 +1,10 @@
+[project]
+name = "sentence-chunker"
+version = "0.1.0"
+description = "Sentence-aware chunking for long documents."
+authors = [{ name = "Owen Harper" }]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+chunker = "chunker.cli:main"

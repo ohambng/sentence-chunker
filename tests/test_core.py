@@ -52,6 +52,13 @@ class ChunkTextTest(unittest.TestCase):
         self.assertLess(chunks[1].start, chunks[0].end)
         self.assertGreater(chunks[1].start, chunks[0].start)
 
+    def test_overlap_seam_repeats_context(self):
+        text = "Alpha one. Bravo two. Charlie three. Delta four. Echo five."
+        chunks = chunk_text(text, size=30, overlap=12)
+        self.assertGreater(len(chunks), 1)
+        self.assertIn("Bravo two.", chunks[0].text)
+        self.assertIn("Bravo two.", chunks[1].text)
+
     def test_long_sentence_is_hard_split(self):
         text = " ".join(["word"] * 200) + "."
         chunks = chunk_text(text, size=100, overlap=10)
